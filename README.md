@@ -9,7 +9,12 @@ cards that bend the scoring, and survive eight nights to win the run.
 ## Install
 
 1. Copy `WILDHAND.DAT` to the root of the SD card, next to the `GAMES` folder.
-2. Copy `WILDHAND.CHG` into `GAMES/GAMES` and start it from the menu.
+2. Copy the `.CHG` for your board into `GAMES/GAMES` and start it from the menu:
+   `WildHand-1.4.0-rev0.CHG` for CHGame Rev0, `WildHand-1.4.0-rev1.CHG` for Rev1/1.5.
+   `WildHand.chgame` is one file holding both builds, for tools that pick the board themselves.
+
+Supports CHGame Rev0 and Rev1/1.5 (CHGame 0.4.1). Rev1 is untested on real hardware. To fit both boards a few small
+effects were trimmed (shop card glint, a second HUD bar glint, score count-up sparks).
 
 The pictures and songs are streamed from `WILDHAND.DAT`; without it the game shows `NEED WILDHAND.DAT`. The game and
 the DAT are built as a pair and a DAT from another build is refused, so update both together. Copying a new DAT resets

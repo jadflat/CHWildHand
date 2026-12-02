@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- CHGame Rev1/1.5 support (CHGame 0.4.1): separate Rev0 and Rev1 builds, `WildHand-1.4.0-rev0.CHG` and `-rev1.CHG`,
+  plus `WildHand.chgame` holding both. Rev1 is untested on real hardware.
+- Small effects trimmed to fit both boards: shop card glint, second HUD bar glint, score count-up sparks.
+
 ## 1.3.33
 
 - BLACKJACK on the title plays Blackjack Dash on its own; B returns to the title.

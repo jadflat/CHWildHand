@@ -600,7 +600,6 @@ static void drawHud() {
     int w = t < 10000000 ? (int)(128 * m / t) : (int)(m / (t / 128));   // (no overflow in endless play)
     if (dispScore > 0 && w < 2) w = 2;
     if (w > 0) gfx_fillRect(0, 11, w, 2, dispScore >= t ? P_GLOW : P_GOLD);
-    barGlint();
     // the dealer, big, keeps an eye on you (behind everything else on the table)
     dealerTick();
     if (state != PAUSED) drawDealerHead(FACE_X, FACE_Y + isinK(4) / 48, FACE_S8);   // (under the pause menu it would not show)
@@ -611,7 +610,6 @@ static void drawHud() {
     else if (want > dispScore) {
         int32_t st = (want - dispScore) / 5, was = dispScore; dispScore += st ? st : 1;
         if (dispScore == want) { popT = 8; gag(Gag::Pop); }
-        if (!(fc & 1)) spark(SCORE_R - 50, SCORE_Y + 14, 50);         // the count throws sparks
         if (was < t && dispScore >= t) { flashT = 5; shakeT = 14; shakeAmp = 3; burst(SCORE_R - 24, SCORE_Y + 6, 18, fxLow ? P_GOLD : P_RED, curScn == S_BOSS ? P_CARD : P_GOLD, 44); if (curScn == S_BOSS) { bleed(40, 64); bleed(100, 108); } }   // past the goal: blood (and bone, on a beaten hex)
     }
     if (popT) popT--;
@@ -825,8 +823,6 @@ __attribute__((noinline)) static void drawShop() {
         rr2(x + (on ? 2 : 1), y + (on ? 2 : 1), tw - (on ? 4 : 2), th - (on ? 4 : 2), P_BG);
         int ax = x + (tw - a) / 2, ay = y + (sc == 2 ? 3 : 4);
         wildPic(wildRec(id), ax, ay, sc * 8);
-        int gl = (fc * 2) % 180 - 20;                       // a glint sweeps the card under the cursor
-        if (on && gl < 70) { gfx_setClip(ax, ay, a, a); gfx_line(ax + gl, ay, ax + gl - a, ay + a, P_TEXT); gfx_resetClip(); }
         int pr = shopMode ? jprice(id) / 2 : jprice(id);
         const char *s = strf("$%d", pr);
         rr2(x + (tw - 20) / 2, ay + a + 2, 20, 10, P_INK);

@@ -407,7 +407,7 @@ static void update() {
                 moodT = 0;
                 if (shopSel < shopN) {
                     if (shopOffer[shopSel] == 255) playSfx(Sfx::No);
-                    else if (nJok >= JMAX) { note = N_FULL; playSfx(Sfx::No); shopMode = 1; ownSel = 0; }   // sell or throw one first
+                    else if (nJok >= JMAX) { { note = N_FULL; playSfx(Sfx::No); } shopMode = 1; ownSel = 0; }   // sell or throw one first
                     else if (money < jprice(shopOffer[shopSel])) { note = N_NOCASH; playSfx(Sfx::No); }
                     else { money -= jprice(shopOffer[shopSel]); addJok(shopOffer[shopSel]); shopOffer[shopSel] = 255; note = N_BOUGHT; saveRun(); playSfx(Sfx::Buy); }
                 } else if (shopSel == shopN) {

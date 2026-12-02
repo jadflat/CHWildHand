@@ -1,11 +1,13 @@
-# Wild Hand 1.3.33
+# Wild Hand 1.4.0
 
 A horror poker roguelike for the CHGame handheld.
 
 ## Install
 
 1. Copy `WILDHAND.DAT` to the root of the SD card, next to the `GAMES` folder.
-2. Copy `WILDHAND.CHG` into `GAMES/GAMES` and start it from the menu.
+2. Copy `WildHand-1.4.0-rev0.CHG` (Rev0) or `-rev1.CHG` (Rev1/1.5) into `GAMES/GAMES` and start it from the menu. `WildHand.chgame` holds both builds.
+
+Supports CHGame Rev0 and Rev1/1.5. Rev1 is untested on real hardware.
 
 ## Highlights
 
